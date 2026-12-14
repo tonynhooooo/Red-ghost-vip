@@ -1,0 +1,146 @@
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport otimizada para iPhone 14 Plus e bloqueio de zoom indesejado -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Configurações PWA para iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="RED GHOST VIP">
+    <meta name="theme-color" content="#0a0a0a">
+    
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    
+    <title>RED GHOST VIP - Training Panel</title>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Cabeçalho VIP -->
+        <header class="vip-header">
+            <div class="logo-area">
+                <div class="status-dot"></div>
+                <h1>RED GHOST <span class="badge">VIP</span></h1>
+            </div>
+            <div class="device-tag">iOS EDITION • v2.6</div>
+        </header>
+
+        <!-- Arena de Treinamento e Simulação em Tempo Real -->
+        <section class="arena-section">
+            <div class="arena-header">
+                <span>SIMULADOR DE TREINAMENTO</span>
+                <span id="fps-counter">60 FPS</span>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="trainingCanvas"></canvas>
+                <div class="hud-overlay">
+                    <span id="hud-status">AGUARDANDO ALVO</span>
+                    <button id="fire-btn" class="fire-button">ATIRAR (TESTE)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Painel de Controle MOD MENU -->
+        <main class="menu-container">
+            <div class="section-title">RECURSOS DE MIRA</div>
+
+            <!-- 1. Aim Assist -->
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Aim Assist</h3>
+                    <p>Auxílio magnético leve em alvos próximos</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-aimassist">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- 2. Aimbot -->
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Aimbot Simulation</h3>
+                    <p>Trava automática no centro do alvo</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-aimbot">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- 3. No Recoil -->
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>No Recoil</h3>
+                    <p>Estabilização total de recuo vertical</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-norecoil">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- 4. Headshot Training -->
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Headshot Focus</h3>
+                    <p>Prioriza o ponto crítico superior do alvo</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-headshot">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- 5. ESP -->
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>ESP Box & Line</h3>
+                    <p>Identificação visual e distância dos alvos</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-esp">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="section-title">CALIBRAÇÃO</div>
+
+            <!-- 6. FOV -->
+            <div class="slider-card">
+                <div class="slider-header">
+                    <span>Campo de Visão (FOV)</span>
+                    <span id="fov-value" class="value-badge">80px</span>
+                </div>
+                <input type="range" id="range-fov" min="30" max="150" value="80" class="gamer-range">
+            </div>
+
+            <!-- 7. Sensibilidade -->
+            <div class="slider-card">
+                <div class="slider-header">
+                    <span>Sensibilidade Geral</span>
+                    <span id="sens-value" class="value-badge">100%</span>
+                </div>
+                <input type="range" id="range-sens" min="10" max="200" value="100" class="gamer-range">
+            </div>
+
+            <!-- Botão Reset -->
+            <button id="reset-btn" class="reset-button">RESTAURAR PADRÕES</button>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Registro do Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker registrado!'))
+                .catch(err => console.error('Erro no SW:', err));
+        }
+    </script>
+</body>
+</html>
