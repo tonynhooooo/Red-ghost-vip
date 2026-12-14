@@ -1,0 +1,324 @@
+:root {
+    --bg-dark: #070709;
+    --card-bg: #111116;
+    --primary-red: #ff1e27;
+    --dark-red: #8a080d;
+    --glow-red: rgba(255, 30, 39, 0.45);
+    --text-main: #ffffff;
+    --text-muted: #8e8e98;
+    --border-color: #24242e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    /* Respeita a área segura do iPhone 14 Plus (Notch e barra inferior) */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    user-select: none;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 430px; /* Largura nativa do iPhone 14 Plus */
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Cabeçalho */
+.vip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: linear-gradient(145deg, #14141a, #0b0b0e);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-red);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-red);
+    animation: pulse 1.5s infinite;
+}
+
+.vip-header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.badge {
+    background-color: var(--primary-red);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+    box-shadow: 0 0 8px var(--glow-red);
+}
+
+.device-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* Arena de Treinamento */
+.arena-section {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.arena-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background-color: #181820;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+#fps-counter {
+    color: #00ff88;
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    background: radial-gradient(circle at center, #1a1012 0%, #09090c 100%);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none; /* Permite arrastar o dedo sem rolar a tela */
+}
+
+.hud-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+#hud-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-red);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 30, 39, 0.3);
+}
+
+.fire-button {
+    pointer-events: auto;
+    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 12px var(--glow-red);
+    active: transform: scale(0.95);
+}
+
+.fire-button:active {
+    transform: scale(0.94);
+}
+
+/* Menu de Controles */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-red);
+    letter-spacing: 1.2px;
+    margin-top: 6px;
+    padding-left: 4px;
+}
+
+.control-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.control-card.active {
+    border-color: rgba(255, 30, 39, 0.5);
+    background: linear-gradient(90deg, var(--card-bg) 0%, rgba(255, 30, 39, 0.08) 100%);
+}
+
+.control-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.control-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Toggle Switch Estilo iOS Gamer */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #262630;
+    transition: .3s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-red);
+    box-shadow: 0 0 12px var(--glow-red);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* Sliders (FOV e Sensibilidade) */
+.slider-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.value-badge {
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+.gamer-range {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #262630;
+    border-radius: 5px;
+    outline: none;
+}
+
+.gamer-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary-red);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--primary-red);
+    border: 2px solid #fff;
+}
+
+/* Botão Reset */
+.reset-button {
+    margin-top: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+    padding: 14px;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reset-button:active {
+    background-color: rgba(255, 30, 39, 0.15);
+    color: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.7; }
+}
